@@ -144,7 +144,8 @@ ul,ol{padding:0;list-style:none}
   height:var(--header-h);display:flex;align-items:center;gap:20px;
 }
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0;min-width:0}
-.brand img{height:44px;width:auto}
+/* 가로형 로고(톱니 왼쪽 + 상호 오른쪽, 1367×232) — 헤더 높이 안에서 최대한 크게 */
+.brand img{height:42px;width:auto;flex:none}
 .brand__text{display:none;font-weight:900;font-size:1.15rem;color:var(--charcoal);letter-spacing:-.03em;white-space:nowrap}
 .brand.no-logo img{display:none}
 .brand.no-logo .brand__text{display:block}
@@ -512,7 +513,7 @@ ul,ol{padding:0;list-style:none}
 /* ============ 푸터 ============ */
 .footer{background:#F5F6F8;border-top:1px solid var(--gray-200);padding:36px 0 28px;font-size:.94em;color:var(--gray-600)}
 .footer__grid{display:grid;gap:18px}
-.footer img{height:34px;width:auto;opacity:.9}
+.footer img{height:38px;width:auto;opacity:.92;flex:none}
 .footer dl{display:grid;gap:6px}
 .footer dl div{display:flex;gap:10px}
 .footer dt{font-weight:800;color:var(--charcoal);min-width:52px}
@@ -534,6 +535,10 @@ ul,ol{padding:0;list-style:none}
 body{padding-bottom:90px}
 
 /* ============ 데스크톱 ============ */
+@media (min-width:600px){
+  .brand img{height:46px}
+  .footer img{height:42px}
+}
 @media (min-width:768px){
   .facts__grid{grid-template-columns:repeat(4,1fr)}
   .map-links{grid-template-columns:1fr 1fr}
@@ -548,7 +553,7 @@ body{padding-bottom:90px}
   :root{--header-h:78px}
   .nav{display:flex}
   .header__call{display:flex}
-  .brand img{height:54px}
+  .brand img{height:46px}
   .hero__inner{grid-template-columns:1.32fr .85fr;gap:48px;align-items:start}
   .hero-card{position:sticky;top:calc(var(--header-h) + 20px)}
   .strengths{grid-template-columns:repeat(2,1fr)}
@@ -563,6 +568,9 @@ body{padding-bottom:90px}
   .final__actions{justify-content:flex-end}
   .footer__grid{grid-template-columns:1.2fr 1fr;align-items:start}
   .callbar{display:none}
+}
+@media (min-width:1200px){
+  .brand img{height:54px}
 }
 @media (min-width:1380px){
   .equip-grid{grid-template-columns:repeat(5,1fr)}
@@ -703,7 +711,7 @@ body{padding-bottom:90px}
 <header class="header" id="header">
   <div class="header__inner">
     <a class="brand" href="#top" aria-label="스마트건설공구 홈으로">
-      <img src="logo.png" alt="스마트건설공구" width="689" height="383" onerror="this.closest('.brand').classList.add('no-logo')">
+      <img src="logo.png" alt="스마트건설공구" width="1367" height="232" onerror="this.closest('.brand').classList.add('no-logo')">
       <span class="brand__text">스마트건설공구</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
@@ -1134,7 +1142,7 @@ body{padding-bottom:90px}
   <div class="wrap">
     <div class="footer__grid">
       <div>
-        <img src="logo.png" alt="스마트건설공구" width="689" height="383" loading="lazy">
+        <img src="logo.png" alt="스마트건설공구" width="1367" height="232" loading="lazy">
       </div>
       <dl>
         <div><dt>상호</dt><dd>스마트건설공구</dd></div>

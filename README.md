@@ -13,7 +13,7 @@
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 홈페이지 전체 (HTML + CSS + JS + 구조화 데이터 포함) |
-| `logo.png` | 매장 로고 (원본 `smart-logo-transparent.png` 복사본) |
+| `logo.png` | 매장 로고 가로형 (원본 `smart-logo-horizontal.png` 복사본, 1367×232) |
 | `favicon.png` | 브라우저 탭 아이콘 (로고의 톱니 심볼) |
 | `apple-touch-icon.png` | 아이폰 홈 화면 추가용 아이콘 |
 | `og-image.png` | 카카오톡·네이버·SNS 공유 시 보이는 1200×630 미리보기 이미지 |
