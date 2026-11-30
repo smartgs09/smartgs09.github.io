@@ -157,58 +157,86 @@ ul,ol{padding:0;list-style:none}
 .header__call{display:none;align-items:center;gap:10px;margin-left:auto}
 .header__call .btn{min-height:48px;padding:10px 18px;font-size:.98em;border-radius:12px}
 
-/* ============ 히어로 ============ */
+/* ============ 히어로 (다크 · 장비 쇼케이스) ============ */
 .hero{
-  position:relative;overflow:hidden;
+  position:relative;overflow:hidden;color:#fff;
   background:
-    radial-gradient(1100px 520px at 88% -8%, #FFE3D2 0%, rgba(255,227,210,0) 62%),
-    radial-gradient(760px 420px at 4% 0%, #FFF6F1 0%, rgba(255,246,241,0) 70%),
-    linear-gradient(180deg,#FFFFFF 0%,#FCFCFD 100%);
-  border-bottom:1px solid var(--gray-200);
+    radial-gradient(920px 560px at 86% 2%, rgba(242,101,34,.38) 0%, rgba(242,101,34,0) 62%),
+    radial-gradient(620px 420px at 0% 100%, rgba(242,101,34,.16) 0%, rgba(242,101,34,0) 72%),
+    linear-gradient(155deg,#121214 0%,#1B1B1F 55%,#26262B 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(760px 480px at 78% 0%,#000 0%,transparent 74%);
+  mask-image:radial-gradient(760px 480px at 78% 0%,#000 0%,transparent 74%);
 }
 .hero::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
-  background:linear-gradient(90deg,var(--orange) 0%,#FF9A57 45%,var(--charcoal) 100%);
-  opacity:.9;
+  content:"";position:absolute;left:0;right:0;bottom:0;height:4px;z-index:1;
+  background:linear-gradient(90deg,var(--orange) 0%,#FF9A57 42%,rgba(242,101,34,0) 88%);
 }
 .hero__inner{
-  position:relative;z-index:1;
-  display:grid;grid-template-columns:1fr;gap:36px;
-  padding:clamp(36px,6vw,64px) 20px clamp(40px,6vw,68px);
-  max-width:var(--max);margin:0 auto;
+  position:relative;z-index:2;max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:1fr;grid-template-areas:"head" "shot" "actions";
+  gap:16px;
+  padding:20px 20px 24px;
 }
+.hero__head{grid-area:head}
+.hero__loc{
+  display:inline-flex;align-items:center;gap:7px;font-size:.86em;font-weight:700;
+  color:#FFD7C4;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);
+  padding:7px 14px;border-radius:999px;letter-spacing:-.01em;line-height:1.3;
+}
+.hero__loc svg{width:14px;height:14px;color:#FF8A4C;flex:none}
 .hero h1{
-  margin:18px 0 0;font-size:clamp(2rem,5.4vw,3.5rem);font-weight:900;
-  line-height:1.22;letter-spacing:-.045em;color:var(--charcoal);
+  margin:14px 0 0;font-size:clamp(2.05rem,5.6vw,3.5rem);font-weight:900;
+  line-height:1.16;letter-spacing:-.05em;color:#fff;
 }
-.hero h1 .accent{color:var(--orange)}
-.hero__lead{
-  margin-top:22px;padding:20px 22px;background:#fff;border-radius:var(--radius);
-  border:1px solid var(--gray-200);border-left:6px solid var(--orange);
-  box-shadow:var(--shadow-sm);max-width:640px;
+.hero h1 .accent{color:#FF8A4C}
+.hero__sub{
+  margin-top:12px;font-size:clamp(.98rem,2vw,1.14rem);font-weight:700;
+  color:#E9E9EE;letter-spacing:-.02em;line-height:1.5;
 }
-.hero__lead strong{display:block;font-size:clamp(1.22rem,2.7vw,1.6rem);font-weight:900;color:var(--orange-deep);line-height:1.35;letter-spacing:-.03em}
-.hero__lead span{display:block;margin-top:8px;color:var(--gray-700);font-size:1em}
-.hero__badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
-.hero__badges li{
-  display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--gray-300);
-  border-radius:999px;padding:9px 15px;font-size:.94em;font-weight:700;color:var(--charcoal);
-  box-shadow:var(--shadow-sm);
+.hero__sub b{color:#fff;font-weight:900}
+.hero__sub i{color:var(--orange);font-style:normal;padding:0 .3em}
+.hero__shot{grid-area:shot;position:relative;margin:2px 0 0}
+.hero__shot img{
+  width:100%;height:auto;border-radius:22px;
+  box-shadow:0 28px 64px rgba(0,0,0,.55),0 0 90px rgba(242,101,34,.20),0 0 0 1px rgba(255,255,255,.12);
 }
-.hero__badges li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
-.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero__cta .btn{flex:1 1 250px;font-size:1em;padding-left:18px;padding-right:18px;gap:8px}
-.hero__cta .btn__num{font-size:.95em}
+.hero__shot-badge{
+  position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(18,18,20,.82);color:#fff;font-size:.76em;font-weight:800;
+  padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);letter-spacing:-.01em;
+}
+.hero__shot-badge b{color:#FFA06B}
+.hero__actions{grid-area:actions}
+.hero__cta{display:flex;flex-wrap:wrap;gap:8px}
+.hero__cta .btn{flex:1 1 auto;min-width:0;min-height:58px;font-size:.9em;padding-left:10px;padding-right:10px;gap:6px}
+.hero__cta .btn--ghost{flex:0 0 auto;padding-left:14px;padding-right:14px}
+.hero__cta .btn__num{font-size:.97em}
 @media (min-width:381px){
   .hero__cta .btn,.header__call .btn,.final__actions .btn,.equip-cta .btn{white-space:nowrap}
 }
-.hero__note{margin-top:14px;color:var(--gray-600);font-size:.92em}
-
-/* 영업 상태 카드 */
-.hero-card{
-  background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-md);padding:26px 24px;align-self:start;
+@media (max-width:1199px){
+  .hero__cta .sm-hide{display:none}
 }
+@media (max-width:380px){
+  .hero__cta .xs-hide{display:none}
+}
+@media (max-width:420px){
+  .hero__cta{gap:6px}
+  .hero__cta .btn{font-size:.88em;padding-left:9px;padding-right:9px;gap:5px}
+  .hero__cta .btn--ghost{padding-left:11px;padding-right:11px}
+}
+.hero__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+.hero__meta-sub{font-size:.86em;font-weight:600;color:#B7B7C0;letter-spacing:-.01em}
+
+/* 영업 상태 알약 */
 .status{
   display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:.96em;
   padding:8px 14px;border-radius:999px;background:var(--bg-alt);color:var(--gray-700);
@@ -217,18 +245,14 @@ ul,ol{padding:0;list-style:none}
 .status .dot{width:10px;height:10px;border-radius:50%;background:var(--gray-500);flex:none}
 .status.is-open{background:#EAF7EE;border-color:#BFE3C9;color:#1B6B36}
 .status.is-open .dot{background:#20A24A;box-shadow:0 0 0 4px rgba(32,162,74,.16)}
-.status__sub{display:block;margin-top:10px;font-size:.9em;color:var(--gray-600);font-weight:600}
-.hero-card__call{margin-top:18px;display:block;font-size:clamp(1.5rem,4vw,1.85rem);font-weight:900;color:var(--charcoal);letter-spacing:.01em;line-height:1.2}
-.hero-card__call small{display:block;font-size:.5em;font-weight:700;color:var(--gray-600);letter-spacing:0;margin-bottom:4px}
-.hero-card__call:hover{color:var(--orange-dark)}
-.hero-card .btn{width:100%;margin-top:16px}
-.hero-card__list{margin-top:20px;border-top:1px solid var(--gray-200);padding-top:16px;display:grid;gap:10px;font-size:.95em}
-.hero-card__list div{display:flex;gap:10px;align-items:flex-start;color:var(--gray-700)}
-.hero-card__list dt{
-  flex:none;width:64px;font-weight:800;color:var(--charcoal);
+.hero .status{
+  background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#E4E4EA;
+  font-size:.9em;padding:7px 13px;
 }
-.hero-card__list dd{color:var(--gray-700)}
-.hero-card__list dd b{color:var(--charcoal)}
+.hero .status.is-open{
+  background:rgba(32,162,74,.16);border-color:rgba(84,206,124,.42);color:#8CEFAD;
+}
+.hero .status.is-open .dot{background:#3ED46F;box-shadow:0 0 0 4px rgba(62,212,111,.18)}
 
 /* ============ 요약 바 ============ */
 .facts{border-bottom:1px solid var(--gray-200);background:#fff}
@@ -525,7 +549,9 @@ ul,ol{padding:0;list-style:none}
   padding:9px 12px calc(9px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
   border-top:1px solid var(--gray-300);box-shadow:0 -6px 22px rgba(20,20,25,.12);
+  transition:transform .22s ease;
 }
+body.at-top .callbar{transform:translateY(115%)}
 .callbar .btn{min-width:0}
 .callbar .btn{flex:1;min-height:56px;border-radius:13px;font-size:1rem;padding:8px 12px;white-space:nowrap}
 .callbar .btn--primary{flex:2.2;flex-direction:column;gap:1px;line-height:1.25}
@@ -534,6 +560,24 @@ ul,ol{padding:0;list-style:none}
 body{padding-bottom:90px}
 
 /* ============ 데스크톱 ============ */
+@media (min-width:960px){
+  .hero__inner{
+    grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+    grid-template-areas:"head shot" "actions shot";
+    align-content:start;column-gap:clamp(30px,4vw,58px);row-gap:24px;
+    padding-top:clamp(34px,4vw,56px);padding-bottom:clamp(34px,4vw,56px);
+  }
+  .hero__shot{align-self:center;margin:0}
+  .hero__cta{gap:12px}
+  .hero__cta .btn{flex:0 1 auto;min-width:0;min-height:64px;font-size:1.05em;padding-left:20px;padding-right:20px;gap:8px}
+  .hero__cta .btn--primary{flex:1 1 auto}
+}
+@media (min-width:600px) and (max-width:959px){
+  .hero__shot{max-width:520px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:960px) and (max-width:1279px){
+  .hero h1{font-size:clamp(2.2rem,4.6vw,3rem)}
+}
 @media (min-width:600px){
   .brand img{height:46px}
   .footer img{height:42px}
@@ -553,8 +597,6 @@ body{padding-bottom:90px}
   .nav{display:flex}
   .header__call{display:flex}
   .brand img{height:46px}
-  .hero__inner{grid-template-columns:1.32fr .85fr;gap:48px;align-items:start}
-  .hero-card{position:sticky;top:calc(var(--header-h) + 20px)}
   .strengths{grid-template-columns:repeat(2,1fr)}
   .card--feature{grid-column:1/-1}
   .strengths .card:not(.card--feature){grid-column:span 1}
@@ -570,6 +612,7 @@ body{padding-bottom:90px}
 }
 @media (min-width:1200px){
   .brand img{height:54px}
+  .hero__cta .sm-hide{display:inline}
 }
 @media (min-width:1380px){
   .equip-grid{grid-template-columns:repeat(5,1fr)}
@@ -578,8 +621,6 @@ body{padding-bottom:90px}
   .map-links{grid-template-columns:1fr}
 }
 @media (max-width:380px){
-  .hero__cta{display:grid;grid-template-columns:1fr}
-  .hero__cta .btn{width:100%;font-size:.86em;padding-left:12px;padding-right:12px;gap:6px}
   .hero__cta .btn svg{width:17px;height:17px}
   .wrap{padding:0 16px}
 }
@@ -592,7 +633,10 @@ body{padding-bottom:90px}
 
 /* ============ 인쇄 ============ */
 @media print{
-  .header,.callbar,.hero-card__call,.search,.tabs,.hints{display:none !important}
+  .header,.callbar,.search,.tabs,.hints{display:none !important}
+  .hero{background:#fff;color:#111}
+  .hero::before,.hero::after{display:none}
+  .hero h1,.hero__sub b{color:#111}
   body{padding-bottom:0;font-size:12pt}
   .section{padding:16pt 0}
   a[href^="tel"]{text-decoration:none;color:#000}
@@ -735,76 +779,46 @@ body{padding-bottom:90px}
   <!-- ===================== 히어로 ===================== -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__inner">
-      <div>
-        <p class="eyebrow">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+      <div class="hero__head">
+        <p class="hero__loc">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
           서울 영등포 · 신길동 가마산로 396
         </p>
         <h1 id="hero-title">
           건설기계 · 공구<br>
           <span class="accent">임대 · 수리 · 판매</span> 전문
         </h1>
+        <p class="hero__sub">거품 뺀 합리적인 대여비<i>·</i>출고 기준 <b>24시간 = 1일</b></p>
+      </div>
 
-        <div class="hero__lead">
-          <strong>거품 뺀 합리적인 대여비</strong>
-          <span>출고 기준 <b>24시간을 1일</b>로 계산합니다. 하루만 필요해도, 한 달이 필요해도 — 필요한 만큼만 부담 없이 빌리세요.</span>
-        </div>
+      <div class="hero__shot">
+        <picture>
+          <source srcset="images/hero-showcase.webp" type="image/webp">
+          <img src="images/hero-showcase.png" width="1500" height="1250" fetchpriority="high"
+               alt="스마트건설공구 보유 장비 — 1톤 진동로라, 마루·타일 바닥제거기, 발전기">
+        </picture>
+        <span class="hero__shot-badge">실제 보유 장비 <b>40여 종</b></span>
+      </div>
 
-        <ul class="hero__badges">
-          <li>1톤 진동로라 대여·수리</li>
-          <li>바닥제거기 상시 대여</li>
-          <li>연삭기 · 고압세척기 · 발전기 등 40여 종</li>
-        </ul>
-
+      <div class="hero__actions">
         <div class="hero__cta">
           <a class="btn btn--primary btn--lg" href="tel:0507-1467-9967" data-tel>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5c.6-.6 1.6-.5 2 .2l1.5 2.6c.3.6.2 1.4-.4 1.8l-1 .8c.9 2 2.5 3.6 4.4 4.5l.8-1c.5-.6 1.2-.7 1.8-.4l2.6 1.5c.7.4.8 1.4.2 2l-1.2 1.2c-.7.7-1.7 1-2.6.7C9.9 15.5 6.4 12 4.5 7.3c-.3-.9 0-2 .7-2.6l1.4-1.2Z" fill="currentColor"/></svg>
-            전화 문의 <span class="btn__num">0507-1467-9967</span>
+            <span class="xs-hide">전화</span><span class="sm-hide"> 문의</span> <span class="btn__num">0507-1467-9967</span>
           </a>
           <a class="btn btn--ghost btn--lg" href="#location">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-            오시는 길 · 길찾기
+            <span class="sm-hide">오시는 길 · </span>길찾기
           </a>
         </div>
-        <p class="hero__note">장비별 요금과 재고는 전화로 바로 확인해 드립니다. (월~금 06:30~18:00 / 토 06:30~12:00)</p>
+        <div class="hero__meta">
+          <p class="status" id="open-status">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="open-status-text">영업시간 확인 중</span>
+          </p>
+          <span class="hero__meta-sub" id="open-status-sub">월~금 06:30~18:00 · 토 06:30~12:00</span>
+        </div>
       </div>
-
-      <aside class="hero-card" aria-label="매장 정보 요약">
-        <p class="status" id="open-status">
-          <span class="dot" aria-hidden="true"></span>
-          <span id="open-status-text">영업시간 확인 중</span>
-        </p>
-        <span class="status__sub" id="open-status-sub">월~금 06:30~18:00 · 토 06:30~12:00 · 일 휴무</span>
-
-        <a class="hero-card__call" href="tel:0507-1467-9967" data-tel>
-          <small>대표번호</small>
-          <span class="btn__num">0507-1467-9967</span>
-        </a>
-        <a class="btn btn--primary" href="tel:0507-1467-9967" data-tel>지금 전화하기</a>
-
-        <dl class="hero-card__list">
-          <div>
-            <dt>주소</dt>
-            <dd>서울 영등포구 <b>가마산로 396</b><br>(신길동 355-590)</dd>
-          </div>
-          <div>
-            <dt>영업</dt>
-            <dd>월~금 06:30~18:00<br>토 06:30~12:00 · 일 휴무</dd>
-          </div>
-          <div>
-            <dt>결제</dt>
-            <dd>카드 · 현금 결제<br>세금계산서 발행</dd>
-          </div>
-          <div>
-            <dt>구매</dt>
-            <dd>새 장비는 수량 상관없이 구매<br>중고는 재고 확인 후 전화 문의</dd>
-          </div>
-          <div>
-            <dt>취급</dt>
-            <dd>건설기계·공구 <b>임대 · 수리 · 판매</b></dd>
-          </div>
-        </dl>
-      </aside>
     </div>
   </section>
 
@@ -876,9 +890,9 @@ body{padding-bottom:90px}
             <li>1톤 진동로라</li>
             <li>바닥제거기</li>
             <li>연삭기</li>
-            <li>고압세척기 엔진·전기</li>
+            <li>고압세척기</li>
             <li>발전기</li>
-            <li>동력분무기 엔진·전기</li>
+            <li>동력분무기</li>
             <li>수중펌프</li>
           </ul>
           <span class="card__tag">특화 장비</span>
@@ -1607,6 +1621,7 @@ body{padding-bottom:90px}
   var header = document.getElementById("header");
   var onScroll = function () {
     header.classList.toggle("is-scrolled", window.scrollY > 8);
+    document.body.classList.toggle("at-top", window.scrollY < 240);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
