@@ -3,6 +3,11 @@
 건설기계 · 공구 **임대 · 수리 · 판매** 전문점 「스마트건설공구」의 무료 홍보용 한 페이지 웹사이트입니다.
 프레임워크 없이 순수 HTML/CSS/JS 한 파일로 만들어져 있어, 파일을 그대로 열거나 폴더째 무료 호스팅에 올리면 바로 동작합니다.
 
+## 배포 완료
+
+- **주소: <https://smartgs09.github.io/>** (GitHub Pages, 저장소 `smartgs09/smartgs09.github.io`, `main` 브랜치 루트에서 배포, HTTPS 적용)
+- 2026-11-30 배포. 파일을 고쳐 이 저장소에 올리면 1~2분 뒤 사이트에 반영됩니다.
+
 ## 파일 구성
 
 | 파일 | 설명 |
@@ -12,7 +17,9 @@
 | `favicon.png` | 브라우저 탭 아이콘 (로고의 톱니 심볼) |
 | `apple-touch-icon.png` | 아이폰 홈 화면 추가용 아이콘 |
 | `og-image.png` | 카카오톡·네이버·SNS 공유 시 보이는 1200×630 미리보기 이미지 |
-| `robots.txt` | 검색엔진 수집 허용 설정 |
+| `robots.txt` | 검색엔진 수집 허용 설정 (사이트맵 주소 포함) |
+| `sitemap.xml` | 검색엔진용 사이트맵 (`https://smartgs09.github.io/`) |
+| `.nojekyll` | GitHub Pages가 파일을 그대로 올리도록 하는 빈 파일 |
 | `README.md` | 이 문서 |
 
 ## 1. 내 컴퓨터에서 바로 보기
@@ -42,13 +49,13 @@
 
 ## 3. 배포 후 꼭 해 주세요 (10분)
 
-1. **주소 확정 후 `index.html` 안의 주석 두 곳 수정**
-   - `<link rel="canonical" href="https://example.com/">` 주석을 풀고 실제 주소 입력
-   - `og:image` 값을 `https://실제주소/og-image.png` 처럼 **전체 주소**로 변경 (카카오톡 공유 미리보기에 필요)
+1. 🔴 **주소 확정 후 `index.html` 안의 주석 두 곳 수정** → 2026-11-30 배포 시 완료
+   - `canonical` = `https://smartgs09.github.io/`
+   - `og:image` · `twitter:image` = `https://smartgs09.github.io/og-image.png`
 2. **네이버 서치어드바이저** <https://searchadvisor.naver.com> → 사이트 등록 → `naver-site-verification` 메타태그 값을 `index.html`의 주석 위치에 붙여넣기
 3. **구글 서치콘솔** <https://search.google.com/search-console> → URL 접두어로 사이트 추가 → `google-site-verification` 메타태그 붙여넣기
 4. **네이버 플레이스(스마트스토어/지도) 정보와 똑같이** 상호·주소·전화번호·영업시간을 유지하세요. 검색 노출에 가장 큰 영향을 줍니다.
-5. 가능하면 `robots.txt` 마지막 줄의 사이트맵 주소를 실제 주소로 바꿔 주세요.
+5. `robots.txt`의 사이트맵 주소와 `sitemap.xml` → 배포 시 `https://smartgs09.github.io/`로 완료
 
 ## 4. 내용을 고칠 때 (자주 쓰는 위치)
 
