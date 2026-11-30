@@ -333,22 +333,64 @@ ul,ol{padding:0;list-style:none}
 .tab .cnt{font-weight:700;opacity:.65;font-size:.9em;margin-left:5px}
 .result-line{margin:8px 0 18px;color:var(--gray-600);font-size:.96em;font-weight:700}
 .result-line b{color:var(--orange-deep)}
-.equip-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.equip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 .equip-card{
-  background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:20px 20px 18px;
-  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px;
+  background:#fff;border:1px solid var(--gray-200);border-radius:16px;overflow:hidden;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
   transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 .equip-card:hover{border-color:var(--orange-line);box-shadow:var(--shadow-md);transform:translateY(-2px)}
-.equip-card__cat{font-size:.85em;font-weight:800;color:var(--orange-deep);letter-spacing:-.01em}
-.equip-card__name{font-size:1.16em;font-weight:900;color:var(--ink);letter-spacing:-.03em;line-height:1.4}
-.equip-card__note{font-size:.92em;color:var(--gray-600);line-height:1.55}
-.equip-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.equip-card__tags i{
-  font-style:normal;font-size:.82em;font-weight:800;padding:5px 9px;border-radius:7px;
-  background:var(--bg-alt);color:var(--gray-700);
+/* 정사각형 이미지 슬롯: 실제 사진이 있으면 덮이고, 없으면 심볼 플레이스홀더가 보입니다 */
+.equip-card__media{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;background:var(--bg-alt)}
+.equip-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.equip-card__ph{
+  position:absolute;inset:0;z-index:1;padding:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
 }
-.equip-card__tags i.hot{background:var(--orange);color:#fff}
+.equip-card__ph svg{width:44%;height:auto;max-width:76px;opacity:.95}
+.equip-card__ph span{font-size:.76em;font-weight:800;letter-spacing:-.02em;opacity:.95;text-align:center;line-height:1.3}
+.equip-card__badge{
+  position:absolute;left:7px;top:7px;z-index:3;
+  font-size:.7em;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+  background:rgba(255,255,255,.93);color:var(--gray-700);border:1px solid rgba(20,20,25,.07);
+  padding:4px 8px;border-radius:999px;
+}
+.equip-card__flag{
+  position:absolute;right:7px;top:7px;z-index:3;
+  font-size:.7em;font-weight:900;letter-spacing:-.01em;line-height:1.2;color:#fff;
+  background:var(--orange);padding:4px 8px;border-radius:999px;
+  box-shadow:0 3px 10px rgba(242,101,34,.32);
+}
+.equip-card__body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.equip-card__name{
+  font-size:.97em;font-weight:900;color:var(--ink);letter-spacing:-.03em;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+/* 카테고리별 플레이스홀더 톤 */
+.equip-card[data-cat="c1"] .equip-card__ph{background:#FFF2E9;color:#C24E14}
+.equip-card[data-cat="c2"] .equip-card__ph{background:#EDF2FF;color:#3B5BDB}
+.equip-card[data-cat="c3"] .equip-card__ph{background:#F0F7EC;color:#2F7D32}
+.equip-card[data-cat="c4"] .equip-card__ph{background:#FDF0F0;color:#B3261E}
+.equip-card[data-cat="c5"] .equip-card__ph{background:#FFF6E3;color:#9A5B00}
+.equip-card[data-cat="c6"] .equip-card__ph{background:#E9F6F7;color:#0B7285}
+.equip-card[data-cat="c7"] .equip-card__ph{background:#F1EFFB;color:#5F3DC4}
+.equip-card[data-cat="c8"] .equip-card__ph{background:#EBF7F2;color:#087F5B}
+/* 구매·결제 안내 */
+.pay-note{
+  margin-top:16px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);
+  padding:22px 24px;box-shadow:var(--shadow-sm);
+}
+.pay-note h3{font-size:1.05em;font-weight:900;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.pay-note ul{margin-top:12px;display:grid;gap:9px}
+.pay-note li{position:relative;padding-left:18px;color:var(--gray-700);font-size:.96em;line-height:1.6}
+.pay-note li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.pay-note li b{color:var(--charcoal)}
+/* 특화 장비 목록 */
+.spec-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.spec-tags li{
+  font-size:.84em;font-weight:800;color:var(--charcoal);
+  background:var(--bg-alt);border:1px solid var(--gray-200);border-radius:8px;padding:6px 10px;line-height:1.3;
+}
 .equip-empty{
   display:none;text-align:center;background:#fff;border:2px dashed var(--gray-300);
   border-radius:var(--radius-lg);padding:44px 24px;
@@ -413,9 +455,6 @@ ul,ol{padding:0;list-style:none}
 .hours th,.hours td{padding:12px 4px;border-bottom:1px solid var(--gray-200);text-align:left}
 .hours th{font-weight:800;color:var(--charcoal);width:38%}
 .hours td{color:var(--gray-700);font-weight:700;font-variant-numeric:tabular-nums}
-.hours tr.is-today th,.hours tr.is-today td{color:var(--orange-deep)}
-.hours tr.is-today th::after{content:"오늘";display:inline-block;margin-left:8px;font-size:.72em;background:var(--orange);color:#fff;border-radius:6px;padding:2px 7px;vertical-align:middle}
-.hours .closed{color:#B3261E}
 .info__actions{display:grid;gap:10px;margin-top:20px}
 .info__actions .btn{width:100%}
 .map-links{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
@@ -492,7 +531,7 @@ body{padding-bottom:90px}
 @media (min-width:768px){
   .facts__grid{grid-template-columns:repeat(4,1fr)}
   .map-links{grid-template-columns:1fr 1fr}
-  .equip-grid{grid-template-columns:repeat(2,1fr)}
+  .equip-grid{grid-template-columns:repeat(3,1fr);gap:13px}
   .steps{grid-template-columns:repeat(2,1fr)}
   .repair{grid-template-columns:repeat(3,1fr)}
   .footer__grid{grid-template-columns:1fr 1fr;align-items:start}
@@ -509,7 +548,7 @@ body{padding-bottom:90px}
   .strengths{grid-template-columns:repeat(2,1fr)}
   .card--feature{grid-column:1/-1}
   .strengths .card:not(.card--feature){grid-column:span 1}
-  .equip-grid{grid-template-columns:repeat(3,1fr)}
+  .equip-grid{grid-template-columns:repeat(4,1fr);gap:14px}
   .tabs{flex-wrap:wrap;overflow:visible}
   .steps{grid-template-columns:repeat(4,1fr)}
   .info{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
@@ -520,7 +559,7 @@ body{padding-bottom:90px}
   .callbar{display:none}
 }
 @media (min-width:1380px){
-  .equip-grid{grid-template-columns:repeat(4,1fr)}
+  .equip-grid{grid-template-columns:repeat(5,1fr)}
 }
 @media (max-width:480px){
   .map-links{grid-template-columns:1fr}
@@ -556,12 +595,13 @@ body{padding-bottom:90px}
       "@id": "#store",
       "name": "스마트건설공구",
       "alternateName": "스마트 건설공구",
-      "description": "서울 영등포구 신길동에서 건설기계·공구 임대·수리·판매를 하는 전문점입니다. 1톤 진동로라 대여와 수리, 마루·타일 바닥제거기 상시 대여, 다짐·미장부터 철근 가공·절단·천공, 세척·발전·양수 장비까지 40여 종 이상을 취급합니다. 출고 기준 24시간을 1일로 계산하는 부담 없는 대여비로 하루 단위부터 월 단위 장기 대여까지 가능합니다.",
+      "description": "서울 영등포구 신길동에서 건설기계·공구 임대·수리·구매를 하는 전문점입니다. 1톤 진동로라 대여와 수리, 마루·타일 바닥제거기 상시 대여, 연삭기·고압세척기·발전기·동력분무기·수중펌프까지 40여 종 이상을 취급합니다. 출고 기준 24시간을 1일로 계산하는 부담 없는 대여비로 하루 단위부터 월 단위 장기 대여까지 가능하며, 신품은 수량에 상관없이 구매할 수 있고 중고는 재고 확인 후 전화로 안내합니다.",
       "image": "og-image.png",
       "logo": "logo.png",
       "telephone": "+82-507-1467-9967",
       "priceRange": "₩",
       "currenciesAccepted": "KRW",
+      "paymentAccepted": "신용카드",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "가마산로 396 (신길동 355-590)",
@@ -590,11 +630,13 @@ body{padding-bottom:90px}
         { "@type": "AdministrativeArea", "name": "수도권" }
       ],
       "knowsAbout": [
-        "건설기계 임대","공구 임대","건설기계 수리","1톤 진동로라","바닥제거기","코아","철근 가공 장비","고압 세척기"
+        "건설기계 임대","공구 임대","건설기계 수리","건설기계 구매","1톤 진동로라","바닥제거기","연삭기","고압 세척기","발전기","동력분무기","수중펌프","코아","철근 가공 장비"
       ],
       "makesOffer": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "건설기계·공구 대여 (출고 기준 24시간 = 1일)" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "건설기계·공구 수리 (수리 전 증상 설명 및 상의 후 진행)" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "건설기계·공구 수리 (수리 전 증상 설명 및 의논 후 진행)" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "새 장비(신품) 구매 - 수량 상관없이 구매 가능" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "중고 장비 구매 - 재고 변동, 전화 문의" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "공구·부품 판매 (연삭기 날 및 각종 공구 부품)" } }
       ]
     },
@@ -620,7 +662,17 @@ body{padding-bottom:90px}
         {
           "@type": "Question",
           "name": "수리는 어떤 순서로 진행되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "먼저 고치고 청구하지 않습니다. 수리 전에 고장 증상을 먼저 설명드리고, 부품 교체 여부와 수리 진행·폐기 여부를 상의한 뒤 진행합니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "먼저 수리하고 청구하지 않습니다. 수리 전에 고장 증상을 먼저 설명드리고, 부품 교체 여부와 수리 진행·폐기 여부를 의논한 뒤 진행합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "장비를 살 수도 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 새 장비(신품)는 모든 장비를 수량에 상관없이 구매하실 수 있습니다. 중고 장비는 재고가 수시로 바뀌어 전화로 확인해 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 결제와 세금계산서 발행이 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네, 카드 결제가 가능합니다. 세금계산서는 요청하시면 발행해 드립니다." }
         },
         {
           "@type": "Question",
@@ -688,7 +740,7 @@ body{padding-bottom:90px}
         <ul class="hero__badges">
           <li>1톤 진동로라 대여·수리</li>
           <li>바닥제거기 상시 대여</li>
-          <li>40여 종 이상 전 품목</li>
+          <li>연삭기 · 고압세척기 · 발전기 등 40여 종</li>
         </ul>
 
         <div class="hero__cta">
@@ -724,7 +776,15 @@ body{padding-bottom:90px}
           </div>
           <div>
             <dt>영업</dt>
-            <dd>월~금 06:30~18:00<br>토 06:30~12:00 <span style="color:#B3261E;font-weight:800">· 일 휴무</span></dd>
+            <dd>월~금 06:30~18:00<br>토 06:30~12:00 · 일 휴무</dd>
+          </div>
+          <div>
+            <dt>결제</dt>
+            <dd>카드 결제 · <b>세금계산서</b>(요청 시)</dd>
+          </div>
+          <div>
+            <dt>구매</dt>
+            <dd>새 장비는 수량 상관없이 구매<br>중고는 재고 확인 후 전화 문의</dd>
           </div>
           <div>
             <dt>취급</dt>
@@ -741,7 +801,7 @@ body{padding-bottom:90px}
       <ul class="facts__grid">
         <li class="facts__item">
           <span class="facts__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div><b>출고 기준 24시간 = 1일</b><span>시간 단위로 따지지 않고 딱 하루로 계산</span></div>
+          <div><b>출고 기준 24시간 = 1일</b><span>출고 기준 24시간 1일 · 넉넉한 반납 시간</span></div>
         </li>
         <li class="facts__item">
           <span class="facts__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l4 5-4 5H3z"/><path d="M3 12h17"/></svg></span>
@@ -749,11 +809,11 @@ body{padding-bottom:90px}
         </li>
         <li class="facts__item">
           <span class="facts__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
-          <div><b>40여 종 이상</b><span>현장에 필요한 장비를 한 매장에서</span></div>
+          <div><b>40여 종 이상</b><span>대여·수리·구매까지 한 매장에서</span></div>
         </li>
         <li class="facts__item">
           <span class="facts__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.5 2.5 0 0 1-3.5-3.5l7.9-10.9Z"/></svg></span>
-          <div><b>전문 기술진 직접 점검</b><span>매장에서 관리한 장비를 바로 출고</span></div>
+          <div><b>전문 기술진 직접 점검</b><span>출고 전 직접 점검한 장비만 출고</span></div>
         </li>
       </ul>
     </div>
@@ -765,7 +825,7 @@ body{padding-bottom:90px}
       <div class="section-head">
         <p class="eyebrow">스마트건설공구를 선택하는 이유</p>
         <h2 id="strengths-title">현장에서 바로 쓸 수 있는 장비,<br>부담 없는 대여비</h2>
-        <p>다짐·미장부터 철근 가공, 절단·천공, 세척, 발전·양수까지 40여 종 이상을 한 매장에서 빌리고 고칠 수 있습니다.</p>
+        <p>다짐·미장부터 철근 가공, 절단·천공, 세척, 발전·양수까지 40여 종 이상을 한 매장에서 <b>대여·수리·구매</b>할 수 있습니다. 새 장비는 수량에 상관없이 구매 가능하고, 중고 장비는 재고가 수시로 바뀌어 전화로 확인해 드립니다.</p>
       </div>
 
       <div class="strengths">
@@ -784,28 +844,37 @@ body{padding-bottom:90px}
         <article class="card">
           <span class="card__num" aria-hidden="true">2</span>
           <h3>전문 기술진이 직접 점검합니다</h3>
-          <p>매장 안 전문 기술진이 기계를 꼼꼼히 점검·관리합니다. 현장에 나가서 바로 돌아가는 상태로 출고하니, 장비 때문에 일이 멈추는 일이 줄어듭니다.</p>
+          <p>업체에 상주하는 전문 기술진이 기계를 꼼꼼히 점검·관리합니다. 장비 상태가 아주 우수합니다.</p>
           <span class="card__tag">장비 상태</span>
         </article>
 
         <article class="card">
           <span class="card__num" aria-hidden="true">3</span>
-          <h3>먼저 설명하고 함께 정하는 수리</h3>
-          <p>먼저 고치고 나서 청구하지 않습니다. 고장 증상을 먼저 설명드리고, 부품 교체 여부·수리 진행·폐기 여부를 상의한 뒤 진행합니다.</p>
+          <h3>먼저 설명하고 의논하는 수리</h3>
+          <p>먼저 수리하고 나서 청구하지 않습니다. 고장 증상을 먼저 설명드리고, 부품 교체 여부·수리 진행·폐기 여부를 의논한 뒤 진행합니다.</p>
           <span class="card__tag">수리 · 상담</span>
         </article>
 
         <article class="card">
           <span class="card__num" aria-hidden="true">4</span>
-          <h3>1톤 진동로라 · 바닥제거기 전문</h3>
-          <p>타 업체에서 다루기 어려운 <b>1톤 진동로라</b>의 대여와 수리를 함께 하고 있습니다. 수요가 많은 <b>마루·타일 바닥제거기</b>도 상시 대여합니다.</p>
+          <h3>진동로라 · 바닥제거기 등 특화 장비</h3>
+          <p>타 업체에서 다루기 어려운 <b>1톤 진동로라</b>의 대여와 수리, 수요가 많은 <b>마루·타일 바닥제거기</b> 상시 대여까지. 현장에서 자주 찾는 특화 장비를 폭넓게 갖추었습니다.</p>
+          <ul class="spec-tags">
+            <li>1톤 진동로라</li>
+            <li>바닥제거기</li>
+            <li>연삭기</li>
+            <li>고압세척기</li>
+            <li>발전기</li>
+            <li>동력분무기</li>
+            <li>수중펌프</li>
+          </ul>
           <span class="card__tag">특화 장비</span>
         </article>
 
         <article class="card">
           <span class="card__num" aria-hidden="true">5</span>
           <h3>한 매장에서 40여 종 이상</h3>
-          <p>다짐·미장, 콘크리트 타설, 바닥 연마·철거, 절단·천공·파괴, 철근 가공, 세척·청소, 발전·공압·공조, 양수·조경·소모품까지 현장에 필요한 장비가 모여 있습니다.</p>
+          <p>다짐·미장, 콘크리트 타설, 바닥 연마·철거, 절단·천공·파괴, 철근 가공, 세척·청소, 발전·공압·공조, 양수·조경·소모품까지 현장에 필요한 장비가 모여 있습니다. <b>새 장비는 수량에 상관없이 구매</b>하실 수 있고, 중고 장비는 재고 확인 후 전화로 안내해 드립니다.</p>
           <span class="card__tag">전 품목</span>
         </article>
       </div>
@@ -818,8 +887,8 @@ body{padding-bottom:90px}
       <div class="equip-head">
         <div class="section-head">
           <p class="eyebrow">보유 장비 · 공구</p>
-          <h2 id="equip-title">찾는 장비, 여기서 검색하세요</h2>
-          <p>“로라”, “코아”, “철근”, “청소기”처럼 이름 일부만 입력해도 바로 걸러집니다.</p>
+          <h2 id="equip-title">찾는 장비, 사진으로 한 번에</h2>
+          <p>카테고리별로 쭉 훌어보시거나, “로라”, “코아”, “철근”, “청소기”처럼 이름 일부만 입력해도 바로 걸러집니다.</p>
         </div>
         <p class="equip-total" id="total-count">전체 0종</p>
       </div>
@@ -857,6 +926,15 @@ body{padding-bottom:90px}
       <div class="equip-cta">
         <p>가격과 재고는 전화가 가장 빠릅니다.<span>원하는 장비와 사용 기간을 말씀해 주시면 바로 안내해 드립니다.</span></p>
         <a class="btn btn--primary" href="tel:0507-1467-9967" data-tel>전화 문의하기</a>
+      </div>
+
+      <div class="pay-note">
+        <h3>구매 · 결제 안내</h3>
+        <ul>
+          <li><b>새 장비(신품)</b>는 모든 장비를 수량에 상관없이 구매하실 수 있습니다.</li>
+          <li><b>중고 장비</b>는 재고가 수시로 바뀌기 때문에 전화로 문의해 주세요.</li>
+          <li><b>카드 결제</b>가 가능하고, <b>세금계산서</b>는 요청하시면 발행해 드립니다.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -902,27 +980,27 @@ body{padding-bottom:90px}
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">수리 서비스</p>
-        <h2 id="repair-title">먼저 고치고 청구하지 않습니다</h2>
-        <p>장비가 멈추면 현장이 멈춥니다. 그래서 수리도 ‘어떻게 할지’를 먼저 함께 정합니다.</p>
+        <h2 id="repair-title">먼저 설명하고, 의논한 뒤 수리합니다</h2>
+        <p>수리도 ‘어떻게 할지’를 먼저 의논합니다. 진행 전에 증상과 원인, 필요한 부품을 알려드립니다.</p>
       </div>
 
       <div class="repair">
         <article class="repair__card">
-          <h3>① 증상부터 설명</h3>
-          <p>어디가 어떻게 이상한지 먼저 확인해 설명드립니다. 전문 기술진이 직접 점검합니다.</p>
+          <h3>① 고장 증상부터 설명</h3>
+          <p>고장 증상과 원인을 먼저 확인해 설명드립니다. 전문 기술진이 직접 점검합니다.</p>
         </article>
         <article class="repair__card">
           <h3>② 부품·진행 상의</h3>
-          <p>부품 교체가 필요한지, 수리를 진행할지, 폐기할지를 고객님과 상의한 뒤 정합니다.</p>
+          <p>부품 교체가 필요한지, 수리를 진행할지, 폐기할지를 고객님과 의논한 뒤 진행합니다.</p>
         </article>
         <article class="repair__card">
           <h3>③ 정한 대로 진행</h3>
-          <p>상의한 범위 안에서 진행합니다. 1톤 진동로라처럼 다루기 어려운 장비도 맡기실 수 있습니다.</p>
+          <p>의논한 범위 안에서 진행합니다. 맡기신 장비는 점검 결과를 정리해 안내해 드립니다.</p>
         </article>
       </div>
 
       <div class="repair__quote">
-        <p>“고장 난 채로 먼저 고쳐 놓고 청구하는 방식이 아니라, 무엇이 문제인지 먼저 알려드리고 함께 정한 뒤 진행합니다.”</p>
+        <p>“무엇이 문제인지 먼저 알려드리고, 함께 의논한 뒤 진행합니다.”</p>
         <span>방문 전 전화로 증상을 말씀해 주시면 더 빠르게 안내해 드립니다. · 0507-1467-9967</span>
       </div>
     </div>
@@ -969,7 +1047,7 @@ body{padding-bottom:90px}
             <tbody>
               <tr data-day="1,2,3,4,5"><th scope="row">월 ~ 금요일</th><td>06:30 ~ 18:00</td></tr>
               <tr data-day="6"><th scope="row">토요일</th><td>06:30 ~ 12:00</td></tr>
-              <tr data-day="0"><th scope="row">일요일</th><td class="closed">휴무</td></tr>
+              <tr data-day="0"><th scope="row">일요일</th><td>휴무</td></tr>
             </tbody>
           </table>
           <p style="margin-top:16px;color:var(--gray-600);font-size:.95em">이른 아침 현장 출발에 맞춰 <b style="color:var(--charcoal)">06:30</b>부터 문을 엽니다.</p>
@@ -1006,7 +1084,7 @@ body{padding-bottom:90px}
         </details>
         <details>
           <summary>수리는 어떤 순서로 진행되나요?</summary>
-          <div class="answer">먼저 고치고 청구하지 않습니다. 고장 증상을 먼저 설명드리고, <b>부품 교체 여부 · 수리 진행 · 폐기 여부</b>를 상의한 뒤 진행합니다.</div>
+          <div class="answer">먼저 수리하고 청구하지 않습니다. 고장 증상을 먼저 설명드리고, <b>부품 교체 여부 · 수리 진행 · 폐기 여부</b>를 의논한 뒤 진행합니다.</div>
         </details>
         <details>
           <summary>영업시간은 어떻게 되나요?</summary>
@@ -1015,6 +1093,14 @@ body{padding-bottom:90px}
         <details>
           <summary>어떤 장비를 취급하나요?</summary>
           <div class="answer">다짐·미장, 콘크리트 타설, 바닥 연마·철거, 절단·천공·파괴, 철근 가공, 세척·청소·방제, 발전·공압·공조, 양수·조경·소모품까지 <b>40여 종 이상</b>을 취급합니다. <a href="#equipment">보유 장비 목록</a>에서 검색해 보세요.</div>
+        </details>
+        <details>
+          <summary>장비를 살 수도 있나요?</summary>
+          <div class="answer">네. <b>새 장비(신품)</b>는 모든 장비를 수량에 상관없이 구매하실 수 있습니다. <b>중고 장비</b>는 재고가 수시로 바뀌어 전화로 확인해 드립니다.</div>
+        </details>
+        <details>
+          <summary>카드 결제와 세금계산서 발행이 되나요?</summary>
+          <div class="answer">네, <b>카드 결제</b>가 가능합니다. <b>세금계산서</b>는 요청하시면 발행해 드립니다.</div>
         </details>
       </div>
     </div>
@@ -1047,6 +1133,7 @@ body{padding-bottom:90px}
         <div><dt>주소</dt><dd>서울 영등포구 가마산로 396 (신길동 355-590)</dd></div>
         <div><dt>전화</dt><dd><a href="tel:0507-1467-9967" data-tel style="font-weight:800;color:var(--charcoal)">0507-1467-9967</a></dd></div>
         <div><dt>영업</dt><dd>월~금 06:30~18:00 · 토 06:30~12:00 · 일 휴무</dd></div>
+        <div><dt>결제</dt><dd>카드 결제 · 세금계산서 발행(요청 시)</dd></div>
         <div><dt>취급</dt><dd>건설기계 · 공구 임대 · 수리 · 판매</dd></div>
       </dl>
     </div>
@@ -1074,16 +1161,41 @@ body{padding-bottom:90px}
   "use strict";
 
   var CATEGORIES = [
-    { id: "all", name: "전체" },
-    { id: "c1", name: "다짐 · 미장" },
-    { id: "c2", name: "콘크리트 타설" },
-    { id: "c3", name: "바닥 연마 · 철거" },
-    { id: "c4", name: "절단 · 천공 · 파괴" },
-    { id: "c5", name: "철근 가공" },
-    { id: "c6", name: "세척 · 청소 · 방제" },
-    { id: "c7", name: "발전 · 공압 · 공조" },
-    { id: "c8", name: "양수 · 조경 · 소모품" }
+    { id: "all", name: "전체", short: "전체" },
+    { id: "c1", name: "다짐 · 미장", short: "다짐·미장" },
+    { id: "c2", name: "콘크리트 타설", short: "콘크리트" },
+    { id: "c3", name: "바닥 연마 · 철거", short: "바닥" },
+    { id: "c4", name: "절단 · 천공 · 파괴", short: "절단·천공" },
+    { id: "c5", name: "철근 가공", short: "철근" },
+    { id: "c6", name: "세척 · 청소 · 방제", short: "세척·방제" },
+    { id: "c7", name: "발전 · 공압 · 공조", short: "발전·공압" },
+    { id: "c8", name: "양수 · 조경 · 소모품", short: "양수·조경" }
   ];
+
+  /* =========================================================
+     실제 장비 사진 연결 방법
+     images/equipment/ 폴더에 사진을 넣고, 아래 PHOTOS에
+     "장비 이름": "images/equipment/파일명.jpg" 를 한 줄만 추가하면
+     해당 카드의 심볼 플레이스홀더가 사진으로 바로 바뀝니다.
+     (비워 두면 전체 카드가 카테고리 심볼로 표시됩니다)
+     ========================================================= */
+  var PHOTOS = {
+    // "1톤 진동로라": "images/equipment/1ton-roller.jpg",
+    // "마루·타일 바닥제거기": "images/equipment/floor-remover.jpg",
+    // "고압 세척기": "images/equipment/pressure-washer.jpg"
+  };
+
+  /* 카테고리별 심볼 (사진이 없을 때 카드 위에 표시) */
+  var ICONS = {
+    c1: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 12v22"/><path d="M22 26l10 10 10-10"/><path d="M14 44h36"/><path d="M14 52h36"/></svg>',
+    c2: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16h36L38 33v11H26V33L14 16Z"/><path d="M24 52h16"/></svg>',
+    c3: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="39" r="14"/><circle cx="32" cy="39" r="4"/><path d="M32 25v-7"/><path d="M24 18h16"/></svg>',
+    c4: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="36" r="13"/><circle cx="32" cy="36" r="4"/><path d="M32 23v-5M32 54v-5M45 36h5M14 36h5M41 27l4-4M19 49l4-4M41 45l4 4M19 23l4 4"/></svg>',
+    c5: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 44h20a8 8 0 0 0 8-8V16"/><path d="M12 30h14a8 8 0 0 1 8 8v10"/><path d="M50 22h-8"/></svg>',
+    c6: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 14c7 9 11 15 11 21a11 11 0 0 1-22 0c0-6 4-12 11-21Z"/><path d="M48 20l4-4M50 30h5M16 20l-4-4M14 30H9"/></svg>',
+    c7: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M36 10 20 36h11l-3 18 16-26H33l3-18Z"/></svg>',
+    c8: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44c6-7 12 7 18 0s12 7 18 0"/><path d="M10 54c6-7 12 7 18 0s12 7 18 0"/><path d="M32 36V12"/><path d="M24 20l8-8 8 8"/></svg>'
+  };
 
   var EQUIPMENT = [
     {
@@ -1171,7 +1283,8 @@ body{padding-bottom:90px}
   ];
 
   var catName = {};
-  CATEGORIES.forEach(function (c) { catName[c.id] = c.name; });
+  var catShort = {};
+  CATEGORIES.forEach(function (c) { catName[c.id] = c.name; catShort[c.id] = c.short; });
 
   var ALL = [];
   EQUIPMENT.forEach(function (group) {
@@ -1180,6 +1293,7 @@ body{padding-bottom:90px}
         name: item.n,
         cat: group.cat,
         catName: catName[group.cat],
+        shortCat: catShort[group.cat],
         tags: item.tags || [],
         note: item.note || ""
       });
@@ -1244,38 +1358,52 @@ body{padding-bottom:90px}
       emptyEl.classList.remove("is-visible");
       var frag = document.createDocumentFragment();
       list.forEach(function (item) {
-        var card = document.createElement("div");
+        var card = document.createElement("article");
         card.className = "equip-card";
+        card.dataset.cat = item.cat;
 
-        var cat = document.createElement("span");
-        cat.className = "equip-card__cat";
-        cat.textContent = item.catName;
+        var media = document.createElement("div");
+        media.className = "equip-card__media";
 
+        var ph = document.createElement("div");
+        ph.className = "equip-card__ph";
+        ph.innerHTML = (ICONS[item.cat] || ICONS.c1) + "<span>" + item.shortCat + "</span>";
+        media.appendChild(ph);
+
+        var photo = PHOTOS[item.name];
+        if (photo) {
+          var img = document.createElement("img");
+          img.className = "equip-card__img";
+          img.src = photo;
+          img.alt = item.name + " 사진";
+          img.loading = "lazy";
+          img.width = 480;
+          img.height = 480;
+          img.addEventListener("error", function () { img.style.display = "none"; });
+          media.appendChild(img);
+
+          var badge = document.createElement("span");
+          badge.className = "equip-card__badge";
+          badge.textContent = item.catName;
+          media.appendChild(badge);
+        }
+
+        if (item.tags.indexOf("주력") !== -1) {
+          var flag = document.createElement("span");
+          flag.className = "equip-card__flag";
+          flag.textContent = "주력";
+          media.appendChild(flag);
+        }
+
+        var body = document.createElement("div");
+        body.className = "equip-card__body";
         var name = document.createElement("span");
         name.className = "equip-card__name";
         name.textContent = item.name;
+        body.appendChild(name);
 
-        card.appendChild(cat);
-        card.appendChild(name);
-
-        if (item.note) {
-          var note = document.createElement("span");
-          note.className = "equip-card__note";
-          note.textContent = item.note;
-          card.appendChild(note);
-        }
-
-        if (item.tags.length) {
-          var tagWrap = document.createElement("span");
-          tagWrap.className = "equip-card__tags";
-          item.tags.forEach(function (t) {
-            var i = document.createElement("i");
-            if (t === "주력" || t === "상시 대여") i.className = "hot";
-            i.textContent = t;
-            tagWrap.appendChild(i);
-          });
-          card.appendChild(tagWrap);
-        }
+        card.appendChild(media);
+        card.appendChild(body);
         frag.appendChild(card);
       });
       grid.appendChild(frag);
@@ -1379,20 +1507,14 @@ body{padding-bottom:90px}
 
     if (isOpen) {
       text.textContent = "지금 영업 중";
-      sub.textContent = "오늘 " + hm(today[0]) + " ~ " + hm(today[1]) + " · " + (today[1] - now.minutes) + "분 남음";
+      sub.textContent = "오늘 " + hm(today[0]) + " ~ " + hm(today[1]);
     } else if (today && now.minutes < today[0]) {
       text.textContent = "영업 준비 중";
-      sub.textContent = "오늘 " + hm(today[0]) + "부터 영업합니다";
+      sub.textContent = "오늘 " + hm(today[0]) + " ~ " + hm(today[1]);
     } else {
       text.textContent = "지금은 영업 종료";
-      sub.textContent = now.day === 0 ? "일요일은 휴무입니다 · 월요일 06:30 오픈" : "다음 영업일에 뵙겠습니다 · 문의는 전화로 남겨주세요";
+      sub.textContent = today ? "오늘 " + hm(today[0]) + " ~ " + hm(today[1]) : "일요일은 휴무입니다";
     }
-
-    /* 오늘 요일 강조 */
-    Array.prototype.forEach.call(document.querySelectorAll(".hours tr[data-day]"), function (tr) {
-      var days = tr.dataset.day.split(",").map(Number);
-      tr.classList.toggle("is-today", days.indexOf(now.day) !== -1);
-    });
   }
 
   updateStatus();
