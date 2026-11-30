@@ -284,6 +284,12 @@ ul,ol{padding:0;list-style:none}
 .equip-head{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
 @media (max-width:600px){ .equip-head{gap:12px} .equip-head .equip-total{align-self:flex-start} }
 .equip-head .section-head{margin-bottom:0}
+.equip-photo-note{
+  display:flex;gap:9px;align-items:flex-start;
+  margin:-8px 0 22px;font-size:.84em;line-height:1.55;color:var(--gray-600);
+}
+.equip-photo-note::before{content:"\1F4F7";font-size:1.05em;line-height:1.4;flex:0 0 auto}
+@media (max-width:600px){ .equip-photo-note{margin:-4px 0 18px;font-size:.8em} }
 .equip-total{
   font-weight:900;color:var(--orange-deep);background:#fff;border:1px solid var(--orange-line);
   border-radius:12px;padding:10px 16px;font-size:.96em;white-space:nowrap;box-shadow:var(--shadow-sm);
@@ -342,7 +348,7 @@ ul,ol{padding:0;list-style:none}
 .equip-card:hover{border-color:var(--orange-line);box-shadow:var(--shadow-md);transform:translateY(-2px)}
 /* 정사각형 이미지 슬롯: 실제 사진이 있으면 덮이고, 없으면 심볼 플레이스홀더가 보입니다 */
 .equip-card__media{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;background:var(--bg-alt)}
-.equip-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.equip-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;padding:4%;box-sizing:border-box;z-index:2}
 .equip-card__ph{
   position:absolute;inset:0;z-index:1;padding:12px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
@@ -601,7 +607,7 @@ body{padding-bottom:90px}
       "telephone": "+82-507-1467-9967",
       "priceRange": "₩",
       "currenciesAccepted": "KRW",
-      "paymentAccepted": "신용카드",
+      "paymentAccepted": "신용카드, 현금",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "가마산로 396 (신길동 355-590)",
@@ -672,7 +678,7 @@ body{padding-bottom:90px}
         {
           "@type": "Question",
           "name": "카드 결제와 세금계산서 발행이 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "네, 카드 결제가 가능합니다. 세금계산서는 요청하시면 발행해 드립니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "네, 카드 결제와 현금 결제가 모두 가능합니다. 세금계산서도 발행해 드립니다." }
         },
         {
           "@type": "Question",
@@ -780,7 +786,7 @@ body{padding-bottom:90px}
           </div>
           <div>
             <dt>결제</dt>
-            <dd>카드 결제 · <b>세금계산서</b>(요청 시)</dd>
+            <dd>카드 · 현금 결제<br>세금계산서 발행</dd>
           </div>
           <div>
             <dt>구매</dt>
@@ -893,6 +899,8 @@ body{padding-bottom:90px}
         <p class="equip-total" id="total-count">전체 0종</p>
       </div>
 
+      <p class="equip-photo-note">사진은 매장에서 취급하는 다양한 모델 중 대표 장비 사진입니다. 실제 출고되는 모델과 사양은 재고에 따라 달라질 수 있습니다.</p>
+
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
         <label class="sr-only" for="equip-search">장비 검색</label>
@@ -933,7 +941,7 @@ body{padding-bottom:90px}
         <ul>
           <li><b>새 장비(신품)</b>는 모든 장비를 수량에 상관없이 구매하실 수 있습니다.</li>
           <li><b>중고 장비</b>는 재고가 수시로 바뀌기 때문에 전화로 문의해 주세요.</li>
-          <li><b>카드 결제</b>가 가능하고, <b>세금계산서</b>는 요청하시면 발행해 드립니다.</li>
+          <li><b>카드 결제</b>와 <b>현금 결제</b>가 모두 가능하고, 세금계산서도 발행해 드립니다.</li>
         </ul>
       </div>
     </div>
@@ -1100,7 +1108,7 @@ body{padding-bottom:90px}
         </details>
         <details>
           <summary>카드 결제와 세금계산서 발행이 되나요?</summary>
-          <div class="answer">네, <b>카드 결제</b>가 가능합니다. <b>세금계산서</b>는 요청하시면 발행해 드립니다.</div>
+          <div class="answer">네, <b>카드 결제</b>와 <b>현금 결제</b>가 모두 가능합니다. 세금계산서도 발행해 드립니다.</div>
         </details>
       </div>
     </div>
@@ -1133,7 +1141,7 @@ body{padding-bottom:90px}
         <div><dt>주소</dt><dd>서울 영등포구 가마산로 396 (신길동 355-590)</dd></div>
         <div><dt>전화</dt><dd><a href="tel:0507-1467-9967" data-tel style="font-weight:800;color:var(--charcoal)">0507-1467-9967</a></dd></div>
         <div><dt>영업</dt><dd>월~금 06:30~18:00 · 토 06:30~12:00 · 일 휴무</dd></div>
-        <div><dt>결제</dt><dd>카드 결제 · 세금계산서 발행(요청 시)</dd></div>
+        <div><dt>결제</dt><dd>카드 · 현금 결제 · 세금계산서 발행</dd></div>
         <div><dt>취급</dt><dd>건설기계 · 공구 임대 · 수리 · 판매</dd></div>
       </dl>
     </div>
@@ -1180,9 +1188,43 @@ body{padding-bottom:90px}
      (비워 두면 전체 카드가 카테고리 심볼로 표시됩니다)
      ========================================================= */
   var PHOTOS = {
-    // "1톤 진동로라": "images/equipment/1ton-roller.jpg",
-    // "마루·타일 바닥제거기": "images/equipment/floor-remover.jpg",
-    // "고압 세척기": "images/equipment/pressure-washer.jpg"
+    "1톤 진동로라": "images/equipment/1ton-roller.png",
+    "람마": "images/equipment/rammer.png",
+    "콤팩타": "images/equipment/compactor.png",
+
+    "액션봉": "images/equipment/vibrator-needle.png",
+    "후렉시블 펌프": "images/equipment/flexible-pump.png",
+
+    "연삭기 (전기식)": "images/equipment/grinder-electric.png",
+    "연삭기 (엔진식)": "images/equipment/grinder-engine.png",
+    "마루·타일 바닥제거기": "images/equipment/floor-remover.png",
+    "그라인더": "images/equipment/angle-grinder.png",
+    "평삭기": "images/equipment/surface-planer.png",
+    "벽·천장 샌딩기": "images/equipment/drywall-sander.png",
+
+    "도로 컷팅기": "images/equipment/road-cutter.png",
+    "보도블럭 절단기": "images/equipment/paver-cutter.png",
+    "벽체 절단기 (파트너)": "images/equipment/wall-cutter.png",
+    "전기톱": "images/equipment/chainsaw.png",
+    "습식 코아": "images/equipment/core-drill.png",
+
+    "핸드 철근 절단기": "images/equipment/rebar-cutter.png",
+    "철근 밴딩기 35mm": "images/equipment/rebar-bender.png",
+
+    "고압 세척기 (엔진 / 전기)": "images/equipment/pressure-washer.png",
+    "대형 청소기 (2모터)": "images/equipment/vacuum-2motor.png",
+    "동력 분무기 (엔진 / 전기)": "images/equipment/power-sprayer.png",
+
+    "발전기 (소형)": "images/equipment/generator-small.png",
+    "발전기 (대형)": "images/equipment/generator-large.png",
+    "소형 콤프레샤": "images/equipment/air-compressor.png",
+    "배풍기": "images/equipment/ventilator.png",
+    "송풍기": "images/equipment/blower.png",
+    "열풍기": "images/equipment/heater.png",
+
+    "수중펌프": "images/equipment/submersible-pump.png",
+    "엔진 양수기": "images/equipment/engine-pump.png",
+    "예초기": "images/equipment/brush-cutter.png"
   };
 
   /* 카테고리별 심볼 (사진이 없을 때 카드 위에 표시) */
@@ -1235,6 +1277,7 @@ body{padding-bottom:90px}
         { n: "줄눈컷팅기", tags: ["절단"] },
         { n: "전기톱", tags: ["절단"] },
         { n: "파괴 함마드릴", tags: ["파괴"] },
+        { n: "로터리 함마드릴 (뿌레카)", tags: ["파괴"] },
         { n: "습식 코아", tags: ["천공"] },
         { n: "건식 코아", tags: ["천공"] },
         { n: "흄관 코아", tags: ["천공"] }
@@ -1252,11 +1295,10 @@ body{padding-bottom:90px}
     {
       cat: "c6",
       items: [
-        { n: "고압 세척기", tags: ["세척"] },
+        { n: "고압 세척기 (엔진 / 전기)", tags: ["세척", "200·250·300·350·500바"], note: "엔진식·전기식 모두 보유, 200바 · 250바 · 300바 · 350바 · 500바 압력별 구비" },
         { n: "대형 청소기 (2모터)", tags: ["청소"] },
         { n: "대형 청소기 (3모터)", tags: ["청소"] },
-        { n: "동력 분무기 (엔진)", tags: ["방제"] },
-        { n: "동력 분무기 (전기)", tags: ["방제"] }
+        { n: "동력 분무기 (엔진 / 전기)", tags: ["방제", "엔진·전기"], note: "엔진식·전기식 모두 보유" }
       ]
     },
     {
