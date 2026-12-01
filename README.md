@@ -96,6 +96,7 @@ var PHOTOS = {
 - 모바일 하단 고정 `📞 전화 문의 0507-1467-9967` 바 + 길찾기 버튼
 - 원터치 전화 연결(`tel:`) 링크 11곳
 - 네이버 지도 / 카카오맵 / 카카오맵 길찾기 링크, 주소 복사 버튼
+- '오시는 길' 섹션 상단에 매장 위치 지도(Google Maps iframe, `loading="lazy"`, 반응형) — 지도 데이터는 TMap 기준
 - SEO: title·description·Open Graph·Twitter 카드·JSON-LD(LocalBusiness + FAQPage)·robots.txt
 - 반응형: 320px 휴대폰부터 1920px 모니터까지 가로 스크롤 없음
 - 접근성: 본문 최소 17~18px, 버튼 48~64px, 키보드 포커스 표시, `prefers-reduced-motion` 대응, 인쇄용 스타일
